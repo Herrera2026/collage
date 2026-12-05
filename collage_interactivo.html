@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arquitectura y organización de las antiguas ciudades</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Libre+Baskerville:wght@400;700&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root{--indigo:#183b69;--deep:#102b50;--blue:#315d91;--ochre:#bd843a;--terra:#a85e43;--sand:#e9dbc2;--cream:#faf6ed;--ink:#243348;--muted:#596474}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;color:var(--ink);font-family:"DM Sans",sans-serif;background-color:#efe9dc;background-image:radial-gradient(rgba(91,65,40,.07) .7px,transparent .7px);background-size:7px 7px;line-height:1.55}
+    a{color:inherit}
+    a:focus-visible{outline:3px solid var(--ochre);outline-offset:4px}
+    .shell{width:min(1200px,calc(100% - 36px));margin:auto}
+    .hero{background:var(--deep);color:var(--cream);position:relative;overflow:hidden;padding:64px 0 42px}
+    .hero:after{content:"";position:absolute;right:-70px;top:-130px;width:450px;height:450px;border:1px solid rgba(240,224,194,.18);border-radius:50%;box-shadow:0 0 0 50px rgba(240,224,194,.025),0 0 0 110px rgba(240,224,194,.025);pointer-events:none}
+    .eyebrow,.kicker{font-size:.74rem;font-weight:700;letter-spacing:.19em;text-transform:uppercase}
+    .eyebrow{color:#dfb676;margin:0 0 15px}
+    h1,h2,h3,p{margin-top:0}
+    h1,h2{font-family:"Libre Baskerville",serif}
+    h1{font-size:clamp(2.4rem,5.7vw,5.1rem);line-height:1.13;max-width:840px;letter-spacing:-.045em;margin-bottom:17px}
+    .subtitle{font-size:clamp(1rem,2vw,1.25rem);color:#d9e2eb;margin-bottom:32px}
+    .hero-line{height:3px;width:88px;background:var(--ochre);margin-bottom:25px}
+    .section-nav{display:flex;flex-wrap:wrap;gap:9px;position:relative;z-index:1}
+    .section-nav a{display:inline-flex;align-items:center;gap:9px;text-decoration:none;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:9px 14px;font-size:.8rem;font-weight:700;color:#f8f2e8;transition:background .2s,transform .2s}
+    .section-nav a:hover{background:#315d91;transform:translateY(-2px)}
+    .section-nav span{color:#efbe79}
+    main{padding:32px 0 52px}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+    .tile{min-width:0;position:relative;overflow:hidden;background:var(--cream);border:1px solid #ded2bf;border-radius:18px;padding:29px;box-shadow:0 10px 30px rgba(29,43,58,.055);scroll-margin-top:20px}
+    .tile-wide{grid-column:1/-1}
+    .tile-head{display:flex;align-items:flex-start;gap:15px;margin-bottom:20px}
+    .number{flex:none;display:grid;place-items:center;width:41px;height:41px;border-radius:10px;background:var(--indigo);color:#fff;font-size:.88rem;font-weight:700}
+    .kicker{color:var(--terra);margin:2px 0 6px}
+    h2{font-size:clamp(1.35rem,2.4vw,2rem);line-height:1.27;letter-spacing:-.025em;margin:0}
+    h3{font-size:.82rem;letter-spacing:.09em;line-height:1.35;margin:0 0 8px;color:var(--deep)}
+    .intro{max-width:780px;color:#425064;margin-bottom:19px}
+    .feature-layout{display:grid;grid-template-columns:1.02fr .98fr;gap:22px;align-items:stretch}
+    .subgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .mini,.material,.instrument{background:#f2eadc;border:1px solid #e3d6c2;border-radius:13px;padding:17px}
+    .mini p,.material p{font-size:.84rem;line-height:1.48;margin:0;color:#475265}
+    .mini svg,.material svg,.instrument svg{width:23px;height:23px;color:var(--terra);stroke-width:1.7;margin-bottom:12px}
+    .material{min-height:180px;display:flex;flex-direction:column}
+    .material p{margin-top:auto}
+    .life-copy{background:#f1e8d8;border-left:4px solid var(--ochre);padding:18px 20px;border-radius:0 10px 10px 0;margin-bottom:17px;font-size:.94rem}
+    .pictograms{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:17px}
+    .pictogram{display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;background:#f4ede1;border-radius:10px;padding:12px 5px;font-size:.73rem;font-weight:700;color:var(--deep)}
+    .pictogram svg{height:21px;width:21px;color:var(--terra);stroke-width:1.7}
+    .andres-layout{display:grid;grid-template-columns:1.15fr .85fr;gap:24px}
+    .process-copy{font-size:.91rem;color:#465469;margin-bottom:17px}
+    .diagram{background:#e8f0f1;border:1px solid #d2e3e4;border-radius:14px;padding:17px;margin-bottom:15px}
+    .diagram-title{font-size:.7rem;text-transform:uppercase;letter-spacing:.13em;font-weight:700;color:var(--indigo);margin-bottom:12px}
+    .water-flow{display:flex;align-items:center;gap:6px;color:var(--blue);font-size:.75rem;font-weight:700;margin-bottom:9px}
+    .water-flow svg{width:17px;height:17px}
+    .pools{display:flex;align-items:center;gap:7px}
+    .pool{flex:1;min-width:0;text-align:center;background:#dae2d9;border:2px solid #55748a;border-top:0;border-radius:2px 2px 10px 10px;padding:15px 5px 9px;box-shadow:inset 0 -18px 0 rgba(57,105,148,.28);font-size:.7rem;font-weight:700;color:var(--deep)}
+    .pool:last-of-type{background:#bacfe1;box-shadow:inset 0 -18px 0 rgba(30,66,130,.7)}
+    .flow-arrow{color:var(--indigo);font-weight:700;font-size:1.2rem}
+    .stages{display:flex;flex-wrap:wrap;align-items:center;gap:5px;font-size:.75rem;font-weight:700;color:var(--deep)}
+    .stage{background:#eae2d3;padding:7px 9px;border-radius:6px}
+    .muna-layout{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}
+    .muna-content{display:flex;flex-direction:column}
+    .muna-content p{font-size:.92rem;color:#465469}
+    .textile-caption{font-size:.69rem;color:var(--muted);margin-top:7px}
+    .instrument-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+    .instrument{display:flex;flex-direction:column;gap:12px}
+    .instrument h3{margin:0}
+    .instrument p{font-size:.72rem;color:var(--muted);margin:0}
+    .gallery-extra{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:13px}
+    .sources{margin-top:20px;background:var(--deep);color:var(--cream);border-radius:18px;padding:28px}
+    .sources-heading{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+    .sources-heading svg{color:#e1b16b}
+    .sources h2{margin:0;font-size:1.45rem}
+    .sources p{color:#d5e0e9;font-size:.88rem;margin-bottom:18px}
+    .source-links{display:flex;flex-wrap:wrap;gap:10px}
+    .source-links a{display:inline-flex;align-items:center;gap:9px;text-decoration:none;background:#f6eddd;color:#173553;border-radius:8px;padding:11px 13px;font-size:.8rem;font-weight:700;transition:background .2s,transform .2s}
+    .source-links a:hover{background:#e5bd80;transform:translateY(-2px)}
+    .source-links svg{width:15px;height:15px;flex:none}
+    footer{text-align:center;color:#57606c;font-size:.76rem;padding:0 20px 27px}
+
+    /* ---------- Espacios para fotografías ---------- */
+    .photo-slot{position:relative;display:flex;align-items:flex-end;min-height:200px;border:8px solid #e9dfcb;border-radius:13px;background:linear-gradient(140deg,rgba(18,46,82,.95),rgba(55,98,130,.8) 54%,rgba(169,102,66,.75));overflow:hidden;color:#fff;cursor:pointer;margin:0}
+    .photo-slot.small{min-height:130px}
+    .photo-slot input[type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;z-index:2}
+    .photo-slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;z-index:0}
+    .photo-slot.has-image img{display:block}
+    .slot-num{position:absolute;top:10px;left:12px;z-index:1;background:rgba(15,39,69,.85);padding:4px 9px;border-radius:6px;font-size:.72rem;font-weight:700;letter-spacing:.08em}
+    .slot-hint{position:relative;z-index:1;margin:12px;display:inline-flex;align-items:center;gap:8px;background:rgba(15,39,69,.8);padding:8px 11px;border-radius:7px;font-size:.74rem;font-weight:700;pointer-events:none}
+    .slot-hint svg{width:15px;height:15px}
+    .photo-slot.has-image .slot-hint{display:none}
+    .slot-remove{display:none;position:absolute;top:8px;right:8px;z-index:3;border:0;border-radius:6px;background:rgba(15,39,69,.85);color:#fff;font-size:.72rem;font-weight:700;padding:5px 9px;cursor:pointer}
+    .photo-slot.has-image .slot-remove{display:block}
+    .photo-slot:focus-within{outline:3px solid var(--ochre);outline-offset:3px}
+    .photo-slot.wide{min-height:170px}
+    .photo-slot.tall{min-height:300px}
+    .photo-slot.mid{min-height:240px}
+    .feature-layout .photo-slot{min-height:100%}
+    .subgrid .photo-slot{min-height:130px;margin-bottom:12px}
+    .materials .photo-slot{min-height:120px;margin-bottom:12px}
+    .slot-caption{font-size:.7rem;color:var(--muted);margin-top:6px}
+
+    @media(max-width:850px){.grid,.feature-layout,.andres-layout,.muna-layout{grid-template-columns:1fr}.tile-wide{grid-column:auto}.hero{padding-top:48px}}
+    @media(max-width:590px){.shell{width:min(100% - 24px,1200px)}.tile{padding:20px}.subgrid,.materials,.instrument-grid,.gallery-extra{grid-template-columns:1fr}.pictograms{grid-template-columns:repeat(4,1fr)}.pools{gap:3px}.pool{font-size:.62rem}.source-links a{width:100%;justify-content:space-between}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="shell">
+      <p class="eyebrow">El Salvador · Patrimonio vivo</p>
+      <div class="hero-line"></div>
+      <h1>Arquitectura y organización de las antiguas ciudades</h1>
+      <p class="subtitle">Patrimonio arqueológico y cultural de El Salvador</p>
+      <nav class="section-nav" aria-label="Navegar por las secciones">
+        <a href="#joya"><span>01</span> Joya de Cerén</a>
+        <a href="#materiales"><span>02</span> Materiales</a>
+        <a href="#vida"><span>03</span> Vida familiar</a>
+        <a href="#san-andres"><span>04</span> San Andrés</a>
+        <a href="#muna"><span>05</span> MUNA</a>
+        <a href="#instrumentos"><span>06</span> Instrumentos</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div class="grid">
+
+      <!-- 01 JOYA DE CERÉN -->
+      <section id="joya" class="tile tile-wide" aria-labelledby="joya-title">
+        <div class="tile-head">
+          <span class="number">01</span>
+          <div>
+            <p class="kicker">Asentamiento preservado</p>
+            <h2 id="joya-title">Parque Arqueológico Joya de Cerén</h2>
+          </div>
+        </div>
+        <p class="intro">Joya de Cerén es un sitio único en Mesoamérica: un asentamiento cubierto en plena vida por la ceniza de una repentina erupción volcánica. Por su importancia fue incluido en el Listado de Patrimonio Mundial de la UNESCO.</p>
+        <div class="feature-layout">
+          <div class="subgrid">
+            <article class="mini">
+              <div class="photo-slot small" data-slot="02">
+                <span class="slot-num">02</span>
+                <input type="file" accept="image/*" aria-label="Foto 02: Casa">
+                <img alt="Casa">
+                <button type="button" class="slot-remove">Quitar</button>
+                <span class="slot-hint"><i data-lucide="image" aria-hidden="true"></i> Sube foto</span>
+              </div>
+              <i data-lucide="house" aria-hidden="true"></i>
+              <h3>CASA</h3>
+              <p>Se erigió sobre una plataforma basal; paredes gruesas de barro modelado, planta rectangular y techo sostenido por horcones de madera.</p>
+            </article>
+            <article class="mini">
+              <div class="photo-slot small" data-slot="03">
+                <span class="slot-num">03</span>
+                <input type="file" accept="image/*" aria-label="Foto 03: Bodega">
+                <img alt="Bodega">
+                <button type="button" class="slot-remove">Quitar</button>
+                <span class="slot-hint"><i data-lucide="image" aria-hidden="true"></i> Sube foto</span>
+              </div>
+              <i data-lucide="archive" aria-hidden="true"></i>
+              <h3>BODEGA</h3>
+              <p>Paredes de bahareque y cañas; vasijas para granos y herramientas de obsidiana.</p>
+            </article>
+            <article class="mini">
+              <div class="photo-slot small" data-slot="04">
+                <span class="slot-num">04</span>
+                <input type="file" accept="image/*" aria-label="Foto 04: Temascal">
+                <img alt="Temascal">
+                <button type="button" class="slot-remove">Quitar</button>
+                <span class="slot-hint"><i data-lucide="image" aria-hidden="true"></i> Sube foto</span>
+              </div>
+              <i data-lucide="landmark" aria-hidden="true"></i>
+              <h3>TEMASCAL</h3>
+              <p>Único domo conocido en la arquitectura mesoamericana, elaborado en bahareque.</p>
+            </article>
+          </div>
+          <div class="photo-slot tall" data-slot="01">
+            <span class="slot-num">01</span>
+            <input type="file" accept="image/*" aria-label="Foto 01: Joya de Cerén">
+            <img alt="Joya de Cerén">
+            <button type="button" class="slot-remove">Quitar</button>
+            <span class="slot-hint"><i data-lucide="image" aria-hidden="true"></i> Sube foto</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 MATERIALES -->
+      <section id="materiales" class="tile" aria-labelledby="materiales-title">
+        <div class="tile-head">
+          <span class="number">02</span>
+          <div>
+            <p class="kicker">Materia y técnica</p>
+            <h2 id="materiales-title">Materiales de construcción</h2>
+          </div>
+        </div>
+        <div class="materials">
+          <article class="material">
+            <div class="photo-slot small" data-slot="05">
+              <span class="slot-num">05</span>
+              <input type="file" accept="image/*" aria-label="Foto 05: Adobe">
+              <img alt="Adobe">
+              <button type="button" class="slot-remove">Quitar</button>
+              <span class="slot-hint"><i data-lucide="image" aria-hidden="true"></i> Sube foto</span>
+            </div>
+            <h3>ADOBE</h3>
+            <p>Tono tierra · muestra visual</p>
+          </article>
+          <article class="material">
+            <div class="photo-slot small" data-slot="06">
+              <span class="slot-num">06</span>
+              <input type="file" accept="image/*" aria-label="Foto 06: Bahareque">
+              <img alt="Bahareque">
+              <button type="button" class="slot-remove">Quitar</button>
+              <span class="slot-hint"><i data-lucide="image" aria-hidden="true"></i> Sube foto</span>
+            </div>
+            <h3>BAHAREQUE</h3>
+            <p>Trama · muestra visual</p>
+          </article>
+          <article class="material">
+            <div class="photo-slot small" data-slot="07">
+              <span class="slot-num">07</span>
+              <input type="file" accept="image/*" aria-label="Foto 07: Materiales de construcción">
+              <img alt="Materiales de construcción">
+              <button type="button" class="slot-remove">Quitar</button>
+              <span class="slot-hint"><i data-lucide="image" aria-hidden="true"></i> Sube foto</span>
+            </div>
+            <h3>MATERIALES DE CONSTRUCCIÓN</h3>
+            <p>Síntesis visual de materiales y técnicas</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 03 VIDA FAMILIAR -->
+      <section id="vida" class="tile" aria-labelledby="vida-title">
+        <div class="tile-head">
+          <span class="number">03</span>
+          <div>
+            <p class="kicker">Espacios cotidianos</p>
+            <h2 id="vida-title">Cómo era la vida familiar</h2>
+          </div>
+        </div>
+        <p class="life-copy">Un grupo familiar de la época prehispánica era definido por su espacio físico y las actividades que desarrollaban dentro de su vivienda: comer, dormir, crecer, procrear, trabajar y descansar. Además, contaba con estructuras comunales y para actividades rituales.</p>
+        <div class="photo-slot wide" data-slot="08">
+          <span class="slot-num">08</span>
+          <input type="file" accept="image/*" aria-label="Foto 08: Vida familiar">
+          <img alt="Vida familiar">
+          <button type="button" class="slot-remove">Quitar</button>
+          <span class="slot-hint"><i data-lucide="image" aria-hidden="true"></i> Sube foto</span>
+        </div>
+        <div class="pictograms">
+          <div class="pictogram"><i data-lucide="utensils" aria-hidden="true"></i>Comer</div>
+          <div class="pictogram"><i data-lucide="moon" aria-hidden="true"></i>Dormir</div>
+          <div class="pictogram"><i data-lucide="sprout" aria-hidden="true"></i>Crecer</div>
+          <div class="pictogram"><i data-lucide="heart" aria-hidden="true"></i>Procrear</div>
+          <div class="pictogram"><i data-lucide="hammer" aria-hidden="true"></i>Trabajar</div>
+          <div class="pictogram"><i data-lucide="sun" aria-hidden="true"></i>Descansar</div>
+          <div class="pictogram"><i data-lucide="users" aria-hidden="true"></i>Comunidad</div>
+          <div class="pictogram"><i data-lucide="sparkles" aria-hidden="true"></i>Rituales</div>
+        </div>
+      </section>
+
+      <!-- 04 SAN ANDRÉS -->
+      <section id="san-andres" class="tile tile-wide" aria-labelledby="san-andres-title">
+        <div class="tile-head">
+          <span class="number">04</span>
+          <div>
+            <p class="kicker">Agua, hojas y color</p>
+            <h2 id="san-andres-title">Parque Arqueológico San Andrés — Proceso del añil</h2>
+          </div>
+        </div>
+        <div class="andres-layout">
+          <div>
+            <p class="process-copy">Durante los siglos XVII y XVIII de la época colonial, en la hacienda donde hoy está el parque arqueológico San Andrés, el añil se procesaba en un obraje hidráulico movido por la fuerza del agua. Las pilas superiores servían para el remojo y maceración de las hojas; en la inferior el líquido se batía y adquiría un intenso color azul al oxigenarse. El sedimento se filtraba y separaba para comercializarse en forma de terrones, llamados pan de añil.</p>
+            <div class="diagram" role="img" aria-label="Diagrama: el agua pasa por dos pilas superiores de remojo y maceración hacia una pila inferior de batido y oxigenación">
+              <div class="diagram-title">Obraje hidráulico · esquema del flujo</div>
+              <div class="water-flow"><i data-lucide="droplets" aria-hidden="true"></i> Agua <span aria-hidden="true">→ → →</span></div>
+              <div class="pools">
+                <div class="pool">Pila superior 1<br>Remojo</div>
+                <span class="flow-arrow" aria-hidden="true">→</span>
+                <div class="pool">Pila superior 2<br>Maceración</div>
+                <span class="flow-arrow" aria-hidden="true">↘</span>
+                <div class="pool">Pila inferior<br>Batido</div>
+              </div>
+            </div>
+            <div class="stages">
+              <span class="stage">Remojo y maceración</span><span aria-hidden="true">→</span><span class="stage">Batido y oxigenación</span><span aria-hidden="true">→</span><span class="stage">Filtrado y separación</span><span aria-hidden="true">→</span><span class="stage">Pan de añil</span>
+            </div>
+            <div class="photo-slot small" data-slot="10" style="margin-top:15px">
+              <span class="slot-num">10</span>
+              <input type="file" accept="image/*" aria-label="Foto 10: Proceso del añil">
+              <img alt="Proceso del añil">
+              <button type="button" class="slot-remove">Quitar</button>
+              <span class="slot-hint"><i data-lucide="image" aria-hidden="true"></i> Sube foto</span>
+            </div>
+          </div>
+          <div class="photo-slot tall" data-slot="09">
+            <span class="slot-num">09</span>
+            <input type="file" accept="image/*" aria-label="Foto 09: San Andrés">
+            <img alt="San Andrés">
+            <button type="button" class="slot-remove">Quitar</button>
+            <span class="slot-hint"><i data-lucide="image" aria-hidden="true"></i> Sube foto</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 MUNA -->
+      <section id="muna" class="tile" aria-labelledby="muna-title">
+        <div class="tile-head">
+          <span class="number">05</span>
+          <div>
+            <p class="kicker">Tradición y diseño</p>
+            <h2 id="muna-title">Museo Nacional de Antropología Dr. David J. Guzmán (MUNA)</h2>
+          </div>
+        </div>
+        <div class="muna-layout">
+          <div class="muna-content">
+            <h3>Exposición «Azul ancestral»</h3>
+            <p>Representa el resultado de un proceso de aprendizaje, creatividad y acercamiento al patrimonio cultural salvadoreño a través del añil. Las piezas son testimonio de la transformación de una técnica tradicional en propuestas contemporáneas de diseño textil.</p>
+            <div class="photo-slot small" data-slot="12" style="margin-top:auto">
+              <span class="slot-num">12</span>
+              <input type="file" accept="image/*" aria-label="Foto 12: Muestra textil">
+              <img alt="Muestra textil">
+              <button type="button" class="slot-remove">Quitar</button>
+              <span class="slot-hint"><i data-lucide="image" aria-hidden="true"></i> Sube foto</span>
+            </div>
+            <span class="textile-caption">Muestra visual · añil</span>
+          </div>
+          <div class="photo-slot mid" data-slot="11">
+            <span class="slot-num">11</span>
+            <input type="file" accept="image/*" aria-label="Foto 11: MUNA">
+            <img alt="MUNA">
+            <button type="button" class="slot-remove">Quitar</button>
+            <span class="slot-hint"><i data-lucide="image" aria-hidden="true"></i> Sube foto</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06 INSTRUMENTOS -->
+      <section id="instrumentos" class="tile" aria-labelledby="instrumentos-title">
+        <div class="tile-head">
+          <span class="number">06</span>
+          <div>
+            <p class="kicker">Formas y objetos</p>
+            <h2 id="instrumentos-title">Instrumentos musicales e instrumentos para cocina</h2>
+          </div>
+        </div>
+        <div class="instrument-grid">
+          <article class="instrument">
+            <div class="photo-slot small" data-slot="13">
+              <span class="slot-num">13</span>
+              <input type="file" accept="image/*" aria-label="Foto 13: Instrumentos musicales">
+              <img alt="Instrumentos musicales">
+              <button type="button" class="slot-remove">Quitar</button>
+              <span class="slot-hint"><i data-lucide="image" aria-hidden="true"></i> Sube foto</span>
+            </div>
+            <h3>INSTRUMENTOS MUSICALES</h3>
+            <p>Tambor · flauta · sonaja</p>
+          </article>
+          <article class="instrument">
+            <div class="photo-slot small" data-slot="14">
+              <span class="slot-num">14</span>
+              <input type="file" accept="image/*" aria-label="Foto 14: Instrumentos para cocina">
+              <img alt="Instrumentos para cocina">
+              <button type="button" class="slot-remove">Quitar</button>
+              <span class="slot-hint"><i data-lucide="image" aria-hidden="true"></i> Sube foto</span>
+            </div>
+            <h3>INSTRUMENTOS PARA COCINA</h3>
+            <p>Vasija · metate · mano de mortero · utensilio</p>
+          </article>
+        </div>
+        <div class="gallery-extra">
+          <div class="photo-slot small" data-slot="15">
+            <span class="slot-num">15</span>
+            <input type="file" accept="image/*" aria-label="Foto 15: Galería">
+            <img alt="Galería 15">
+            <button type="button" class="slot-remove">Quitar</button>
+            <span class="slot-hint"><i data-lucide="image" aria-hidden="true"></i> Sube foto</span>
+          </div>
+          <div class="photo-slot small" data-slot="16">
+            <span class="slot-num">16</span>
+            <input type="file" accept="image/*" aria-label="Foto 16: Tallado en piedra">
+            <img alt="Tallado en piedra">
+            <button type="button" class="slot-remove">Quitar</button>
+            <span class="slot-hint"><i data-lucide="image" aria-hidden="true"></i> Sube foto</span>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <aside id="fuentes" class="sources" aria-labelledby="fuentes-title">
+      <div class="sources-heading">
+        <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+        <h2 id="fuentes-title">Explora las fuentes</h2>
+      </div>
+      <p>Continúa el recorrido con estos recursos externos.</p>
+      <div class="source-links">
+        <a href="https://whc.unesco.org/es/list/675" target="_blank" rel="noopener noreferrer">Joya de Cerén — UNESCO <i data-lucide="external-link" aria-hidden="true"></i></a>
+        <a href="https://www.britannica.com/place/Joya-de-Ceren-Archaeological-Site" target="_blank" rel="noopener noreferrer">Joya de Cerén — Britannica <i data-lucide="external-link" aria-hidden="true"></i></a>
+        <a href="https://www.cultura.gob.sv/parque-arqueologico-san-andres/" target="_blank" rel="noopener noreferrer">Parque San Andrés — Ministerio de Cultura <i data-lucide="external-link" aria-hidden="true"></i></a>
+        <a href="https://www.elsalvador.com/?p=1274629" target="_blank" rel="noopener noreferrer">San Andrés — nota periodística <i data-lucide="external-link" aria-hidden="true"></i></a>
+        <a href="https://www.lonelyplanet.com/points-of-interest/museo-nacional-de-antropologia-david-j-guzman/431750" target="_blank" rel="noopener noreferrer">Museo Nacional de Antropología — guía de viaje <i data-lucide="external-link" aria-hidden="true"></i></a>
+      </div>
+    </aside>
+  </main>
+
+  <footer>Patrimonio arqueológico y cultural de El Salvador</footer>
+
+  <script>
+    // Carga de fotografías: se muestran en el navegador, no se suben a ningún servidor.
+    document.querySelectorAll('.photo-slot').forEach(function (slot) {
+      var input = slot.querySelector('input[type=file]');
+      var img = slot.querySelector('img');
+      var removeBtn = slot.querySelector('.slot-remove');
+
+      input.addEventListener('change', function (e) {
+        var file = e.target.files && e.target.files[0];
+        if (!file || !file.type.startsWith('image/')) return;
+        if (img.dataset.url) URL.revokeObjectURL(img.dataset.url);
+        var url = URL.createObjectURL(file);
+        img.src = url;
+        img.dataset.url = url;
+        slot.classList.add('has-image');
+      });
+
+      removeBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (img.dataset.url) URL.revokeObjectURL(img.dataset.url);
+        img.removeAttribute('src');
+        delete img.dataset.url;
+        input.value = '';
+        slot.classList.remove('has-image');
+      });
+    });
+
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
